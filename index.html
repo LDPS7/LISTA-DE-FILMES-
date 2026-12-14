@@ -689,6 +689,21 @@ body.light .icon-btn{background:#fff;border-color:rgba(0,0,0,0.18);box-shadow:0 
 }
 .badge.pasta{background:var(--neon);border-color:var(--neon);color:#001a06;}
 
+/* tarjinha da fonte nos destaques */
+.source-strip{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  z-index:2;
+  padding:5px 8px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-align:center;
+}
+.source-strip.terabox{background:var(--neon);color:#001a06;}
+.source-strip.drive{background:#4285f4;color:#fff;}
+
 .year-badge{
   position:absolute;
   top:9px;
@@ -3896,6 +3911,12 @@ function cardHtml(m, index){
 
   const yearBadge = ano ? '<span class="year-badge">' + escapeHtml(ano) + '</span>' : '';
 
+  const sourceStrip = m.fonte === 'terabox'
+    ? '<span class="source-strip terabox">Terabox</span>'
+    : m.fonte === 'drive'
+      ? '<span class="source-strip drive">Google Drive</span>'
+      : '';
+
   const btnLabel = folder ? 'Abrir pasta' : 'Assistir';
 
   return ''
@@ -3903,6 +3924,7 @@ function cardHtml(m, index){
     +   '<div class="poster">'
     +     badge
     +     yearBadge
+    +     sourceStrip
     +     '<img src="' + escapeAttr(capa) + '" alt="Capa de ' + escapeAttr(titulo) + '" '
     +       'loading="' + (index < 8 ? 'eager' : 'lazy') + '" decoding="async" '
     +       'onload="this.classList.add(\'loaded\')" onerror="imgFallback(this)">'
@@ -4173,8 +4195,8 @@ function shuffle(arr){
 }
 
 function buildPool(){
-  const t = filmesTerabox.filter(m => CAPAS[m.t] && !isFolder(m));
-  const d = filmesDrive.filter(m => CAPAS[m.t] && !isFolder(m));
+  const t = filmesTerabox.filter(m => CAPAS[m.t] && !isFolder(m)).map(m => ({...m, fonte:'terabox'}));
+  const d = filmesDrive.filter(m => CAPAS[m.t] && !isFolder(m)).map(m => ({...m, fonte:'drive'}));
 
   const mixed = [];
   const max = Math.max(t.length, d.length);
