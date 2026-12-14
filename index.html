@@ -3931,7 +3931,7 @@ function cardHtml(m, index){
     +   '</div>'
     +   '<div class="card-body">'
     +     '<h3 class="card-title" title="' + escapeAttr(titulo) + '">' + escapeHtml(titulo) + '</h3>'
-    +     '<a class="card-btn" href="' + escapeAttr(m.link) + '" target="_blank" rel="noopener noreferrer" '
+    +     '<a class="card-btn" href="' + escapeAttr(m.link) + '"' + (folder ? ' target="_blank" rel="noopener noreferrer"' : '') + ' '
     +       'aria-label="' + escapeAttr(btnLabel + ': ' + titulo) + '">'
     +       btnLabel + ' <span class="arrow" aria-hidden="true">↗</span>'
     +     '</a>'
